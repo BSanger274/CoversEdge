@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CoversEdge — NCAAM Line Comparison</title>
+<title>CoversEdge · NCAAM Line Comparison</title>
+<meta name="description" content="Compare the DraftKings grading line against the sharp market (Pinnacle, Circa, Novig, Prophet-X) to find the biggest value gaps in college basketball.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230f1318'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Verdana,sans-serif'%20font-size='15'%20font-weight='bold'%20text-anchor='middle'%20fill='%23ff5a2c'%3ECE%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%230f1318'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Verdana,sans-serif'%20font-size='15'%20font-weight='bold'%20text-anchor='middle'%20fill='%23ff5a2c'%3ECE%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://covers-edge.vercel.app/">
+<meta property="og:title" content="CoversEdge · NCAAM Line Comparison">
+<meta property="og:description" content="Find where the DK grading line is softest vs the sharp market — your best value, top-down.">
+<meta property="og:image" content="https://covers-edge.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoversEdge · NCAAM Line Comparison">
+<meta name="twitter:description" content="Find where the DK grading line is softest vs the sharp market — your best value, top-down.">
+<meta name="twitter:image" content="https://covers-edge.vercel.app/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -207,7 +219,7 @@ body.dark .api-bar label {
 body.dark .api-bar input {
   background: rgba(10,14,20,0.08);
   border-color: rgba(10,14,20,0.3);
-  color: var(--ink);
+  color: #0a0e14; /* dark text — the api-bar panel is light in dark mode */
 }
 body.dark .api-bar input::placeholder { color: rgba(10,14,20,0.4); }
 body.dark .api-bar input:focus { border-color: var(--flag); }
@@ -226,7 +238,7 @@ body.dark .api-bar input:focus { border-color: var(--flag); }
 
 .btn-primary { background: var(--accent); color: white; }
 .btn-primary:hover { background: #b02d09; }
-.btn-demo { background: var(--flag); color: var(--ink); }
+.btn-demo { background: var(--flag); color: #1a1205; } /* fixed dark text — bg is yellow in both themes */
 .btn-demo:hover { background: #d4a838; }
 
 .api-note {
@@ -737,6 +749,9 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   .conf-filter-bar { gap: 4px; }
   .conf-btn { font-size: 0.52rem; padding: 3px 7px; }
   .filter-btn { font-size: 0.58rem; padding: 5px 10px; }
+  /* The sort bar is wider than a phone; keep it inside the viewport (scroll within,
+     not a sideways page scroll) instead of letting width:max-content overflow the page. */
+  .filter-bar { width: auto; max-width: 100%; overflow-x: auto; }
   .controls-row { flex-direction: column; align-items: flex-start; gap: 10px; }
   .api-bar { flex-wrap: wrap; }
 
@@ -920,6 +935,14 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   color: var(--green); text-align: right; white-space: nowrap; min-width: 52px;
 }
 .tp-time { font-size: 0.56rem; color: var(--soft); letter-spacing: 0.05em; text-transform: uppercase; }
+/* Phone: drop the DK/sharp-true column (shown on each game card below) so the row
+   doesn't overflow the right edge; keep rank · pick · edge. Row height unchanged. */
+@media (max-width: 700px) {
+  .tp-row { grid-template-columns: 20px 1fr auto; gap: 8px; }
+  .tp-line { display: none; }
+  .tp-edge { min-width: 0; }
+  .tp-pick .tp-vs { white-space: normal; }
+}
 
 /* ── MY RECORD ── */
 .rec-top { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
@@ -969,7 +992,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--soft);text-transform:uppercase;white-space:nowrap">↻ AUTO-REFRESH</div>
-      <select id="refresh-select" onchange="setRefreshInterval(this.value)"
+      <select id="refresh-select" aria-label="Auto-refresh interval" onchange="setRefreshInterval(this.value)"
         style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;background:var(--ink);color:var(--paper);border:1px solid rgba(255,255,255,0.2);padding:4px 8px;letter-spacing:0.08em;cursor:pointer;outline:none;">
         <option value="0" selected>OFF</option>
         <option value="60">60s</option>
@@ -1096,7 +1119,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <div class="threshold-wrap" title="The line you're graded against. DK (ESPN) is The Hook's grading line; Covers is the old fallback.">
       Reference:
-      <select id="ref-source" onchange="setRefSource(this.value)"
+      <select id="ref-source" aria-label="Grading line source" onchange="setRefSource(this.value)"
         style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="dk">DK (ESPN)</option>
         <option value="covers">Covers</option>
@@ -1104,7 +1127,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     </div>
     <div class="threshold-wrap">
       Edge vs:
-      <select id="edge-mode" onchange="setEdgeMode(this.value)"
+      <select id="edge-mode" aria-label="Edge comparison method" onchange="setEdgeMode(this.value)"
         style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="truevig">Sharp true line (vig-adj)</option>
         <option value="consensus">Sharp consensus (median)</option>
@@ -1114,17 +1137,17 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     </div>
     <div class="threshold-wrap" id="vigk-wrap" title="How hard the sharp juice pulls the true line off the displayed number">
       Vig sensitivity:
-      <input type="range" id="vigk" min="2" max="10" step="0.5" value="5" oninput="setVigK(this.value)" style="width:80px;accent-color:var(--accent)">
+      <input type="range" id="vigk" aria-label="Vig sensitivity" min="2" max="10" step="0.5" value="5" oninput="setVigK(this.value)" style="width:80px;accent-color:var(--accent)">
       <span id="vigk-hint" style="font-weight:700;color:var(--accent);white-space:nowrap">−160 ≈ +0.5</span>
     </div>
     <div class="threshold-wrap">
       Highlight threshold:
-      <input type="range" id="thresh" min="0.5" max="5" step="0.5" value="1.5" oninput="updateThreshold(this.value)">
+      <input type="range" id="thresh" aria-label="Highlight threshold in points" min="0.5" max="5" step="0.5" value="1.5" oninput="updateThreshold(this.value)">
       <span id="thresh-val">1.5</span> pts
     </div>
     <div class="threshold-wrap">
       View:
-      <select id="view-mode" onchange="setViewMode(this.value)"
+      <select id="view-mode" aria-label="Board view mode" onchange="setViewMode(this.value)"
         style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="spread">Spread vs DK</option>
         <option value="juice">Juice at DK Line</option>
@@ -1147,7 +1170,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     </span>
     <div style="display:flex;align-items:center;gap:10px;">
       <button onclick="toggleRecordInfo()" title="What do these numbers mean?" aria-label="What do these numbers mean?" style="width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(245,240,232,0.5);background:transparent;color:var(--paper);font-family:'Syne',sans-serif;font-weight:800;font-size:0.72rem;line-height:1;cursor:pointer;flex-shrink:0;">?</button>
-      <button id="grade-btn" onclick="gradeResults()" style="padding:5px 12px;background:var(--flag);color:var(--ink);font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">↻ Grade results</button>
+      <button id="grade-btn" onclick="gradeResults()" style="padding:5px 12px;background:var(--flag);color:#1a1205;font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">↻ Grade results</button>
       <span id="record-arrow" style="font-size:0.7rem;cursor:pointer;" onclick="toggleRecord()">▲</span>
     </div>
   </div>
@@ -1168,9 +1191,9 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 <!-- TABLE AREA -->
 <div id="main-content">
   <div class="state-panel">
-    <h3>Enter Your API Key or Use Demo Data</h3>
-    <p>Fetch live NCAAM lines from The Odds API and compare against Covers.com consensus alongside sharp market prices from Pinnacle, Novig, Prophet-X, FanDuel, and Circa. Biggest line gaps are auto-highlighted.</p>
-    <p style="font-size:0.62rem">Get a free key at <strong>the-odds-api.com</strong> — no credit card needed.</p>
+    <h3>Fetch Live Lines or Use Demo Data</h3>
+    <p>Compare the DK grading line against the sharp market — Pinnacle, Novig, Prophet-X, FanDuel, and Circa. The biggest line gaps, your best value, are auto-highlighted.</p>
+    <p style="font-size:0.62rem">The live site has a built-in key — just click <strong>Fetch Lines</strong>. Self-hosting? Add your own free key from <strong>the-odds-api.com</strong>.</p>
     <button class="btn btn-demo" onclick="loadDemo()">→ Load Demo Data</button>
   </div>
 </div>
