@@ -62,3 +62,4 @@ Status: findings only — nothing changed yet, waiting on Ben's go-ahead per ite
 - 2026-12-01 — Stale empty-state copy reworded for the active server key; title em dash → middle dot.
 - 2026-12-01 — Favicon + meta description + OG/Twitter tags added; generated og.jpg (1200×630) preview image.
 - 2026-12-01 — Filter/sort bar no longer causes sideways page scroll on phones (verified pageOverflow = 0 at 375px).
+- 2026-12-01 — Typeface swap: Syne → Space Grotesk (display) and IBM Plex Mono → Space Mono (numbers), for a sharper data-tool feel. Wordmark now fluidly scales via clamp(1.45rem, 7.2vw, 2.6rem) + nowrap so COVERSEDGE never clips on phones (verified pageOverflow = 0 at 375px).

@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="CoversEdge · NCAAM Line Comparison">
 <meta name="twitter:description" content="Find where the DK grading line is softest vs the sharp market — your best value, top-down.">
 <meta name="twitter:image" content="https://covers-edge.vercel.app/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #0a0e14;
@@ -105,7 +105,7 @@ body.dark .dark-toggle-thumb {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Space Mono', monospace;
   min-height: 100vh;
 }
 
@@ -134,12 +134,13 @@ header {
 
 .masthead { display: flex; flex-direction: column; }
 .wordmark {
-  font-family: 'Syne', sans-serif;
-  font-size: 2.6rem;
-  font-weight: 800;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.45rem, 7.2vw, 2.6rem);
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ink);
+  white-space: nowrap;
 }
 .wordmark em { color: var(--accent); font-style: normal; }
 .tagline {
@@ -200,7 +201,7 @@ header {
   border: 1px solid rgba(245,240,232,0.25);
   color: var(--paper);
   padding: 7px 12px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   outline: none;
@@ -225,7 +226,7 @@ body.dark .api-bar input::placeholder { color: rgba(10,14,20,0.4); }
 body.dark .api-bar input:focus { border-color: var(--flag); }
 
 .btn {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   font-size: 0.78rem;
   letter-spacing: 0.12em;
@@ -262,7 +263,7 @@ body.dark .api-note {
   margin-bottom: 8px;
 }
 .conf-btn {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 0.58rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -289,7 +290,7 @@ body.dark .api-note {
 }
 
 .filter-btn {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -317,7 +318,7 @@ body.dark .api-note {
 }
 
 .section-head {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -344,7 +345,7 @@ body.dark .api-note {
 /* Column headers */
 .col-headers { border-bottom: 3px solid var(--ink); }
 .col-headers th {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -393,7 +394,7 @@ body.dark .api-note {
 }
 
 .matchup {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -416,9 +417,9 @@ body.dark .api-note {
 
 /* Pick line + inline flag chips — kept to one line so every row is the same height (Idea A) */
 .pick-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 1px; }
-.pick-main { font-size: 0.55rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--green); font-weight: 700; font-family: 'Syne', sans-serif; }
+.pick-main { font-size: 0.55rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--green); font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
 .pick-main .ref-label { opacity: 0.7; font-weight: 400; }
-.flag-chip { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 5px; border-radius: 3px; white-space: nowrap; line-height: 1.5; font-family: 'IBM Plex Mono', monospace; }
+.flag-chip { font-size: 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 5px; border-radius: 3px; white-space: nowrap; line-height: 1.5; font-family: 'Space Mono', monospace; }
 .flag-accent { color: var(--accent); background: rgba(212,56,13,0.1); }
 .flag-soft { color: var(--soft); background: rgba(122,106,90,0.14); }
 
@@ -564,7 +565,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   padding: 16px 20px;
 }
 .detail-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -657,7 +658,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 }
 
 .state-panel h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
   margin-bottom: 10px;
@@ -741,7 +742,6 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 .mobile-cards { display: none; }
 
 @media (max-width: 700px) {
-  .wordmark { font-size: 1.8rem; }
   header { padding: 14px 0 12px; }
   .cell-inner { min-width: 56px; }
   .wrap { padding: 0 12px 40px; }
@@ -776,14 +776,14 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 }
 .gc-logos { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
 .gc-main { flex: 1; min-width: 0; }
-.gc-teams { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.gc-teams { font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
 .gc-teams .gc-at { color: var(--soft); font-weight: 400; font-size: 0.72em; }
 .gc-pick { font-size: 0.56rem; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700; color: var(--green); margin-top: 3px; line-height: 1.3; }
 .gc-pick.gc-noedge { color: var(--soft); }
 .gc-time { font-size: 0.52rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
 .gc-books-hint { color: var(--accent); font-weight: 700; }
 .gc-grade { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; min-width: 44px; }
-.gc-grade-num { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1; color: var(--ink); } /* always readable — no green-on-green */
+.gc-grade-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1; color: var(--ink); } /* always readable — no green-on-green */
 .gc-grade-lbl { font-size: 0.46rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
 .gc-edge-pill { margin-top: 4px; background: var(--green); color: #fff; font-size: 0.5rem; font-weight: 800; letter-spacing: 0.03em; padding: 1px 7px; border-radius: 10px; }
 .gc-chev { flex-shrink: 0; color: var(--soft); transition: transform 0.2s; font-size: 0.72rem; margin-left: 1px; }
@@ -812,7 +812,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   color: var(--soft);
 }
 .game-card-book .bk-spread {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--ink);
@@ -845,7 +845,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   border: 1.5px solid var(--soft);
   background: transparent;
   color: var(--soft);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 800;
   font-size: 0.8rem;
   line-height: 1;
@@ -881,7 +881,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   color: var(--paper);
 }
 .help-modal-head h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em;
 }
 .help-close {
@@ -891,7 +891,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 .help-close:hover { color: var(--flag); }
 .help-body { padding: 18px 22px 22px; }
 .help-body h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--accent);
   margin: 18px 0 8px;
@@ -901,13 +901,13 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 .help-body li { font-size: 0.74rem; line-height: 1.7; color: var(--ink); margin-bottom: 4px; }
 .help-body li b { color: var(--ink); }
 .help-body .help-note { font-size: 0.66rem; color: var(--soft); line-height: 1.6; margin-top: 6px; }
-.help-body kbd { background: var(--ink); color: var(--paper); padding: 1px 6px; font-size: 0.62rem; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; }
+.help-body kbd { background: var(--ink); color: var(--paper); padding: 1px 6px; font-size: 0.62rem; border-radius: 2px; font-family: 'Space Mono', monospace; }
 .help-body a { color: var(--green); }
 .help-legend-row { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--ink); margin-bottom: 5px; }
 .help-sw { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
 .help-forget {
   margin-top: 18px;
-  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.64rem;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.64rem;
   letter-spacing: 0.1em; text-transform: uppercase;
   padding: 7px 14px; cursor: pointer;
   background: transparent; border: 1.5px solid var(--line); color: var(--soft);
@@ -925,13 +925,13 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 }
 .tp-row:last-child { border-bottom: none; }
 .tp-row:hover { background: rgba(10,14,20,0.04); }
-.tp-rank { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem; color: var(--soft); text-align: center; }
-.tp-pick { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--ink); line-height: 1.2; }
-.tp-pick .tp-vs { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 0.6rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-top: 1px; }
-.tp-line { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--soft); white-space: nowrap; text-align: right; }
+.tp-rank { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 0.8rem; color: var(--soft); text-align: center; }
+.tp-pick { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--ink); line-height: 1.2; }
+.tp-pick .tp-vs { font-family: 'Space Mono', monospace; font-weight: 400; font-size: 0.6rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-top: 1px; }
+.tp-line { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--soft); white-space: nowrap; text-align: right; }
 .tp-line b { color: var(--ink); }
 .tp-edge {
-  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 0.9rem;
   color: var(--green); text-align: right; white-space: nowrap; min-width: 52px;
 }
 .tp-time { font-size: 0.56rem; color: var(--soft); letter-spacing: 0.05em; text-transform: uppercase; }
@@ -947,24 +947,24 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 /* ── MY RECORD ── */
 .rec-top { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
 .rec-stat { flex: 1; min-width: 130px; border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; background: var(--paper); }
-.rec-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.0rem; color: var(--ink); letter-spacing: -0.01em; }
+.rec-num { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.0rem; color: var(--ink); letter-spacing: -0.01em; }
 .rec-cap { font-size: 0.54rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
-.rec-title { font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); margin: 6px 0 8px; }
+.rec-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); margin: 6px 0 8px; }
 .rec-row { display: grid; grid-template-columns: 120px 1fr 90px; align-items: center; gap: 10px; padding: 4px 2px; font-size: 0.7rem; }
 .rec-lbl { color: var(--ink); font-weight: 600; }
-.rec-rec { font-family: 'IBM Plex Mono', monospace; color: var(--soft); text-align: right; white-space: nowrap; }
+.rec-rec { font-family: 'Space Mono', monospace; color: var(--soft); text-align: right; white-space: nowrap; }
 .rec-meter { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .rec-meter > span { display: block; height: 100%; }
 
 /* ── TEAM POPUP ROWS ── */
-.tm-section-title { font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.tm-section-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .tm-empty { font-size: 0.68rem; color: var(--soft); padding: 6px 2px; }
 .tm-row { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 0.72rem; }
 .tm-row:last-child { border-bottom: none; }
 .tm-when { font-size: 0.6rem; color: var(--soft); letter-spacing: 0.04em; text-transform: uppercase; }
-.tm-game b { font-family: 'Syne', sans-serif; font-weight: 700; }
+.tm-game b { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
 .tm-sub { font-size: 0.58rem; color: var(--soft); }
-.tm-res { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; white-space: nowrap; }
+.tm-res { text-align: right; font-family: 'Space Mono', monospace; font-size: 0.68rem; white-space: nowrap; }
 .tm-pending { color: var(--soft); font-style: italic; }
 .tm-cover { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 2px; }
 .tm-win { background: rgba(45,122,69,0.18); color: var(--green); }
@@ -991,16 +991,16 @@ body.dark .covers-edge-text { color: #ffffff !important; }
       <div class="dark-toggle-track"><div class="dark-toggle-thumb"></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--soft);text-transform:uppercase;white-space:nowrap">↻ AUTO-REFRESH</div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--soft);text-transform:uppercase;white-space:nowrap">↻ AUTO-REFRESH</div>
       <select id="refresh-select" aria-label="Auto-refresh interval" onchange="setRefreshInterval(this.value)"
-        style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;background:var(--ink);color:var(--paper);border:1px solid rgba(255,255,255,0.2);padding:4px 8px;letter-spacing:0.08em;cursor:pointer;outline:none;">
+        style="font-family:'Space Mono',monospace;font-size:0.65rem;background:var(--ink);color:var(--paper);border:1px solid rgba(255,255,255,0.2);padding:4px 8px;letter-spacing:0.08em;cursor:pointer;outline:none;">
         <option value="0" selected>OFF</option>
         <option value="60">60s</option>
         <option value="120">2 min</option>
         <option value="300">5 min</option>
         <option value="600">10 min</option>
       </select>
-      <span id="refresh-chip" style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:#4ade80;text-transform:uppercase;min-width:70px;white-space:nowrap"></span>
+      <span id="refresh-chip" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:#4ade80;text-transform:uppercase;min-width:70px;white-space:nowrap"></span>
     </div>
   </div>
 </header>
@@ -1024,12 +1024,12 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   <!-- collapsed header row -->
   <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 16px;gap:12px;cursor:pointer;" onclick="togglePoolBar()">
     <div style="display:flex;align-items:center;gap:10px;">
-      <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--soft);">⚡ POOL LINES</span>
-      <span id="pool-status-badge" style="font-size:0.58rem;color:var(--soft);font-family:'IBM Plex Mono',monospace;">not loaded — click to expand</span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--soft);">⚡ POOL LINES</span>
+      <span id="pool-status-badge" style="font-size:0.58rem;color:var(--soft);font-family:'Space Mono',monospace;">not loaded — click to expand</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button onclick="clearPoolLines();event.stopPropagation();" id="pool-clear-btn"
-        style="display:none;padding:4px 10px;background:transparent;border:1px solid var(--line);color:var(--soft);font-size:0.58rem;font-family:'Syne',sans-serif;letter-spacing:0.08em;cursor:pointer;">
+        style="display:none;padding:4px 10px;background:transparent;border:1px solid var(--line);color:var(--soft);font-size:0.58rem;font-family:'Space Grotesk',sans-serif;letter-spacing:0.08em;cursor:pointer;">
         ✕ Clear
       </button>
       <span id="pool-bar-arrow" style="font-size:0.7rem;color:var(--soft);">▼</span>
@@ -1040,7 +1040,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   <div id="pool-bar-body" style="display:none;padding:12px 16px 14px;border-top:1px solid var(--line);">
 
     <!-- last updated timestamp -->
-    <div id="pool-last-updated" style="font-size:0.58rem;font-family:'IBM Plex Mono',monospace;color:var(--soft);margin-bottom:10px;display:none;">
+    <div id="pool-last-updated" style="font-size:0.58rem;font-family:'Space Mono',monospace;color:var(--soft);margin-bottom:10px;display:none;">
       Lines loaded: <span id="pool-loaded-time" style="color:var(--ink);"></span>
     </div>
 
@@ -1052,7 +1052,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
         <a href="javascript:(function(){navigator.clipboard.writeText(document.documentElement.outerHTML).then(function(){alert('CoversEdge: pool page copied — switch to CoversEdge and click Load from Clipboard')}).catch(function(){alert('CoversEdge: copy blocked here — use the console command instead')})})()"
            onclick="showToast('Don\'t click — DRAG this up to your bookmarks bar, then click it on your Covers pool page');return false;"
            title="Drag me to your bookmarks bar"
-           style="display:inline-block;margin:2px 0 2px 6px;background:var(--green);color:#000;padding:4px 12px;font-size:0.66rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:0.06em;border-radius:3px;text-decoration:none;cursor:grab;">📌 CoversEdge Pool Grab</a><br>
+           style="display:inline-block;margin:2px 0 2px 6px;background:var(--green);color:#000;padding:4px 12px;font-size:0.66rem;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0.06em;border-radius:3px;text-decoration:none;cursor:grab;">📌 CoversEdge Pool Grab</a><br>
         <b style="color:var(--green);">2.</b> On your <a href="https://contests.covers.com/officepools/picks/bets/a680d7a0-8943-439e-bd8d-b37300ba6ac2" target="_blank" style="color:var(--green);">pool pick page ↗</a>, click that bookmark → come back here → <b>⬇ Load from Clipboard</b>.
       </span>
     </div>
@@ -1067,7 +1067,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
         and wait for it to fully load<br>
         <b style="color:var(--green);">2.</b> Press <kbd style="background:var(--ink);color:var(--paper);padding:1px 6px;font-size:0.6rem;border-radius:2px;">F12</kbd> to open DevTools → click <b>Console</b> → paste this and press Enter:<br>
         <button onclick="navigator.clipboard.writeText('copy(document.documentElement.outerHTML)').then(()=>{this.textContent='✓ Copied!';setTimeout(()=>this.textContent='copy(document.documentElement.outerHTML)',2000)})"
-          style="display:inline-flex;align-items:center;gap:6px;margin:4px 0 4px 14px;background:var(--ink);color:#4ade80;padding:6px 14px;font-size:0.65rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;cursor:pointer;border:1px solid #4ade8044;border-radius:3px;transition:background 0.15s;"
+          style="display:inline-flex;align-items:center;gap:6px;margin:4px 0 4px 14px;background:var(--ink);color:#4ade80;padding:6px 14px;font-size:0.65rem;font-family:'Space Mono',monospace;letter-spacing:0.02em;cursor:pointer;border:1px solid #4ade8044;border-radius:3px;transition:background 0.15s;"
           onmouseover="this.style.background='#1a2a1a'" onmouseout="this.style.background='var(--ink)'"
           title="Click to copy to clipboard">copy(document.documentElement.outerHTML)</button><br>
         <b style="color:var(--green);">3.</b> Click <b>⬇ Load from Clipboard</b> below — or paste manually into the box and hit <b>Load</b>
@@ -1077,20 +1077,20 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     <!-- quick clipboard button + manual paste -->
     <div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
       <button onclick="loadFromClipboard()"
-        style="padding:8px 18px;background:var(--green);color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;">
+        style="padding:8px 18px;background:var(--green);color:#000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;">
         ⬇ Load from Clipboard
       </button>
       <textarea id="pool-paste-input" rows="2"
         placeholder="…or paste manually here and hit Load"
-        style="flex:1;min-width:160px;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);padding:8px 10px;resize:vertical;outline:none;min-height:44px;"></textarea>
+        style="flex:1;min-width:160px;font-family:'Space Mono',monospace;font-size:0.65rem;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);padding:8px 10px;resize:vertical;outline:none;min-height:44px;"></textarea>
       <button onclick="loadPoolPaste()"
-        style="padding:8px 16px;background:var(--ink);color:var(--paper);font-family:'Syne',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;">
+        style="padding:8px 16px;background:var(--ink);color:var(--paper);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;">
         Load
       </button>
     </div>
 
     <!-- status / debug output -->
-    <div id="pool-paste-status" style="font-size:0.6rem;margin-top:8px;min-height:16px;font-family:'IBM Plex Mono',monospace;line-height:1.6;"></div>
+    <div id="pool-paste-status" style="font-size:0.6rem;margin-top:8px;min-height:16px;font-family:'Space Mono',monospace;line-height:1.6;"></div>
   </div>
 </div>
 
@@ -1120,7 +1120,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     <div class="threshold-wrap" title="The line you're graded against. DK (ESPN) is The Hook's grading line; Covers is the old fallback.">
       Reference:
       <select id="ref-source" aria-label="Grading line source" onchange="setRefSource(this.value)"
-        style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
+        style="font-family:'Space Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="dk">DK (ESPN)</option>
         <option value="covers">Covers</option>
       </select>
@@ -1128,7 +1128,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     <div class="threshold-wrap">
       Edge vs:
       <select id="edge-mode" aria-label="Edge comparison method" onchange="setEdgeMode(this.value)"
-        style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
+        style="font-family:'Space Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="truevig">Sharp true line (vig-adj)</option>
         <option value="consensus">Sharp consensus (median)</option>
         <option value="sharpgap">Sharpest gap</option>
@@ -1148,7 +1148,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
     <div class="threshold-wrap">
       View:
       <select id="view-mode" aria-label="Board view mode" onchange="setViewMode(this.value)"
-        style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
+        style="font-family:'Space Mono',monospace;font-size:0.72rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:4px 8px;letter-spacing:0.06em;cursor:pointer;outline:none;accent-color:var(--accent);">
         <option value="spread">Spread vs DK</option>
         <option value="juice">Juice at DK Line</option>
       </select>
@@ -1165,12 +1165,12 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 <!-- MY RECORD -->
 <div id="record-bar" style="display:none;border:2px solid var(--ink);margin-bottom:14px;background:var(--cream);">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 16px;gap:12px;background:var(--ink);color:var(--paper);">
-    <span style="display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;" onclick="toggleRecord()">
+    <span style="display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;" onclick="toggleRecord()">
       My Record <span id="record-count" style="opacity:0.7;font-weight:400;"></span>
     </span>
     <div style="display:flex;align-items:center;gap:10px;">
-      <button onclick="toggleRecordInfo()" title="What do these numbers mean?" aria-label="What do these numbers mean?" style="width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(245,240,232,0.5);background:transparent;color:var(--paper);font-family:'Syne',sans-serif;font-weight:800;font-size:0.72rem;line-height:1;cursor:pointer;flex-shrink:0;">?</button>
-      <button id="grade-btn" onclick="gradeResults()" style="padding:5px 12px;background:var(--flag);color:#1a1205;font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">↻ Grade results</button>
+      <button onclick="toggleRecordInfo()" title="What do these numbers mean?" aria-label="What do these numbers mean?" style="width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(245,240,232,0.5);background:transparent;color:var(--paper);font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:0.72rem;line-height:1;cursor:pointer;flex-shrink:0;">?</button>
+      <button id="grade-btn" onclick="gradeResults()" style="padding:5px 12px;background:var(--flag);color:#1a1205;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;">↻ Grade results</button>
       <span id="record-arrow" style="font-size:0.7rem;cursor:pointer;" onclick="toggleRecord()">▲</span>
     </div>
   </div>
@@ -1180,7 +1180,7 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 <!-- TOP PICKS -->
 <div id="toppicks-bar" style="display:none;border:2px solid var(--ink);margin-bottom:18px;background:var(--cream);">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 16px;gap:12px;cursor:pointer;background:var(--ink);color:var(--paper);" onclick="toggleTopPicks()">
-    <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">Top Picks This Week <span id="toppicks-count" style="opacity:0.7;font-weight:400;"></span></span>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">Top Picks This Week <span id="toppicks-count" style="opacity:0.7;font-weight:400;"></span></span>
     <span id="toppicks-arrow" style="font-size:0.7rem;">▲</span>
   </div>
   <div id="toppicks-body" style="padding:6px 8px;">
@@ -4171,7 +4171,7 @@ function getBookBadge(bookKey, size = 28, useLogo = false) {
     </defs>
     <rect width="${size}" height="${size}" rx="${rx}" fill="${brand.bg}"/>
     <rect width="${size}" height="${size}" rx="${rx}" fill="url(#${gid})"/>
-    <text x="${size/2}" y="${size*0.68}" font-family="'Syne',sans-serif" font-weight="800" font-size="${fs}"
+    <text x="${size/2}" y="${size*0.68}" font-family="'Space Grotesk',sans-serif" font-weight="800" font-size="${fs}"
       fill="${brand.fg}" text-anchor="middle" letter-spacing="-0.3">${brand.text}</text>
   </svg>`;
 
@@ -4209,7 +4209,7 @@ function getTeamBadge(teamName) {
     </defs>
     <rect width="24" height="24" rx="5" fill="${bg}"/>
     <rect width="24" height="24" rx="5" fill="url(#${gid})"/>
-    <text x="12" y="16.5" font-family="'Syne',sans-serif" font-weight="800" font-size="10"
+    <text x="12" y="16.5" font-family="'Space Grotesk',sans-serif" font-weight="800" font-size="10"
       fill="${fg}" text-anchor="middle" letter-spacing="-0.5">${initials}</text>
   </svg>`;
 
