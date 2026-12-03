@@ -450,6 +450,7 @@ body.dark .api-note {
 .game-card.lean2::before { background: var(--accent); }
 .game-card.lean3::before { background: linear-gradient(var(--accent), var(--steam)); }
 .gc-pick .lean-badge { margin-left: 6px; vertical-align: 1px; }
+.tp-pick .lean-badge { vertical-align: 2px; }
 
 .meta-row { display: flex; align-items: center; gap: 7px; margin-top: 3px; flex-wrap: wrap; }
 .meta-row .game-time-tag { margin-top: 0; display: inline; }
@@ -3460,6 +3461,7 @@ function renderTopPicks(games) {
     const bb = bestBookForPick(g, e.dispSign);
     const bookNm = bb ? (BOOK_BRAND[bb.key]?.full || bb.label) : null;
     const steam = sharpSteaming(g, e.dispSign);
+    const tpLean = leanBadge(leanStrength(e.vigLean || 0, steam));
     // Projected cover %: your edge calibrated into a win probability from graded history
     // (shrunk toward 50%). Appears only once the bucket has real sample; raw record in the tooltip.
     const proj = projectedCover(e.edge);
@@ -3469,7 +3471,7 @@ function renderTopPicks(games) {
     return `<div class="tp-row">
       <div class="tp-rank">${i + 1}</div>
       <div>
-        <div class="tp-pick">${abbrev(e.displayTeam)} ${sign(pickLine)}${e.vigLean >= 0.3 ? ' <span style="color:var(--accent);font-size:0.62rem" title="Sharp juice implies the line is about to move">⚡</span>' : ''}${steam >= 15 ? ' <span style="color:var(--accent);font-size:0.62rem" title="Sharp juice got heavier since your last refresh">📈</span>' : ''}${conf}
+        <div class="tp-pick">${abbrev(e.displayTeam)} ${sign(pickLine)}${tpLean ? ' ' + tpLean : ''}${conf}
           <span class="tp-vs">${abbrev(g.away)} @ ${abbrev(g.home)} · <span class="tp-time">${when} ET</span>${bb ? ` · best: <b style="color:var(--ink)">${bookNm} ${sign(bb.s * e.dispSign)}</b> (${bb.sj > 0 ? '+' : ''}${bb.sj})` : ''}</span>
         </div>
       </div>
