@@ -737,6 +737,39 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 .sw-covers { background: rgba(180,130,50,0.15); border: 1px solid var(--gold); }
 .sw-flag { background: rgba(232,184,75,0.3); border: 1px solid var(--gold); }
 
+/* Floating quick-reference key (reachable at any scroll depth) */
+.key-fab {
+  position: fixed; left: 18px; bottom: 18px; z-index: 800;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 0.7rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--ink); color: var(--paper); border: none;
+  padding: 10px 15px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+}
+.key-fab .ic { font-size: 0.95rem; line-height: 1; }
+.key-fab:hover { filter: brightness(1.1); }
+.key-backdrop { position: fixed; inset: 0; z-index: 790; display: none; }
+.key-backdrop.open { display: block; }
+.key-pop {
+  position: fixed; left: 18px; bottom: 68px; z-index: 801;
+  width: min(430px, calc(100vw - 36px));
+  background: var(--cream); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  padding: 14px 16px 16px; display: none;
+  max-height: min(72vh, 600px); overflow-y: auto;
+}
+.key-pop.open { display: block; }
+.key-pop-head {
+  font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--soft); font-weight: 500; margin-bottom: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.key-pop-head button { cursor: pointer; color: var(--soft); font-size: 14px; background: none; border: none; padding: 0 2px; line-height: 1; }
+.key-list { display: flex; flex-direction: column; gap: 11px; font-size: 0.63rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.key-list .legend-item { line-height: 1.45; align-items: center; }
+.key-grp { display: inline-flex; gap: 4px; flex: none; }
+
 /* Scroll wrapper */
 .table-scroll { overflow-x: auto; }
 .table-scroll::-webkit-scrollbar { height: 6px; }
@@ -1230,36 +1263,45 @@ body.dark .covers-edge-text { color: #ffffff !important; }
 </div>
 <div id="mobile-cards-content" class="mobile-cards"></div>
 
-<!-- LEGEND -->
-<div class="legend">
-  <div class="legend-item"><div class="swatch sw-covers"></div><span>DK · grading line (your reference)</span></div>
-  <div class="legend-item">
-    <div style="display:flex;gap:3px">
-      <div class="swatch" style="background:rgba(45,180,90,0.20);border:1px solid #2d7a45"></div>
-      <div class="swatch" style="background:rgba(40,165,75,0.45);border:1px solid #2d7a45"></div>
-      <div class="swatch" style="background:rgba(35,150,65,0.65);border:1px solid #2d7a45"></div>
-      <div class="swatch" style="background:rgba(30,135,55,0.83);border:1px solid #2d7a45"></div>
+<!-- FLOATING QUICK-REFERENCE KEY -->
+<div class="key-backdrop" id="key-backdrop" onclick="toggleKey()"></div>
+<button class="key-fab" onclick="toggleKey()" aria-label="Show the board key"><span class="ic">⚿</span> Key</button>
+<div class="key-pop" id="key-pop" role="dialog" aria-label="Board key">
+  <div class="key-pop-head">Reading the board <button onclick="toggleKey()" aria-label="Close">✕</button></div>
+  <div class="key-list">
+    <div class="legend-item"><div class="swatch sw-covers"></div><span>DK · grading line (your reference)</span></div>
+    <div class="legend-item">
+      <div class="key-grp">
+        <div class="swatch" style="background:rgba(45,180,90,0.20);border:1px solid #2d7a45"></div>
+        <div class="swatch" style="background:rgba(40,165,75,0.45);border:1px solid #2d7a45"></div>
+        <div class="swatch" style="background:rgba(35,150,65,0.65);border:1px solid #2d7a45"></div>
+        <div class="swatch" style="background:rgba(30,135,55,0.83);border:1px solid #2d7a45"></div>
+      </div>
+      <span>Your edge: +0.5 → +1.0 → +1.5 → +2.0+ pts (grading line vs the sharp benchmark)</span>
     </div>
-    <span>Your edge: +0.5 → +1.0 → +1.5 → +2.0+ pts (grading line vs the sharp benchmark)</span>
+    <div class="legend-item"><div class="swatch" style="background:rgba(30,80,160,0.12);border:2px solid #1a50a0;"></div><span>Best book (most points for bettor)</span></div>
+    <div class="legend-item"><span style="color:var(--green);font-weight:700;flex:none">★ PICK</span><span>Grading line beats the sharp benchmark by ≥0.5 pt (your play) · <b>LINE</b> = no edge, just the number</span></div>
+    <div class="legend-item"><div class="swatch sw-flag"></div><span>Gap vs grading line exceeds threshold</span></div>
+    <div class="legend-item">
+      <span class="key-grp">
+        <span class="var-badge var-high" style="margin:0">⚠ edge</span>
+        <span class="var-badge var-mid" style="margin:0">edge</span>
+        <span class="var-badge var-low" style="margin:0">min</span>
+      </span>
+      <span>Edge size — ⚠ at/over your threshold · yellow = half · minimal = negligible</span>
+    </div>
+    <div class="legend-item">
+      <span class="key-grp">
+        <span class="lean-badge lb1" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i></i><i></i><i></i></span></span>
+        <span class="lean-badge lb2" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+        <span class="lean-badge lb3" style="margin:0">🔥<span class="lb-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      </span>
+      <span>Lean meter — sharp vig + steam say the number is about to move. More bars = move it faster</span>
+    </div>
+    <div class="legend-item"><span style="color:var(--soft);font-weight:700;flex:none">↪ no play</span><span>Raw numbers favor the dog, but the sharp vig already cancels it — no real edge</span></div>
+    <div class="legend-item"><span style="flex:none"><span style="color:#2d7a45;font-weight:700;font-size:0.8rem">▼</span> <span style="color:#c0392b;font-weight:700;font-size:0.8rem">▲</span></span><span>Line moved down (better) / up (worse) since last refresh</span></div>
+    <div class="legend-item"><span>Spread mode: favorite's line shown · Juice mode: cost to bet the grading line at each book</span></div>
   </div>
-  <div class="legend-item"><div class="swatch" style="background:rgba(30,80,160,0.12);border:2px solid #1a50a0;"></div><span>Best book (most points for bettor)</span></div>
-  <div class="legend-item"><span style="color:var(--green);font-weight:700">★ PICK</span>&nbsp;<span>Grading line beats the sharp benchmark by ≥0.5 pt (your play) · <b>LINE</b> = no edge, just the number</span></div>
-  <div class="legend-item"><div class="swatch sw-flag"></div><span>Gap vs grading line exceeds threshold</span></div>
-  <div class="legend-item">
-    <span class="var-badge var-high" style="margin:0">⚠ edge</span>
-    <span class="var-badge var-mid" style="margin:0">edge</span>
-    <span class="var-badge var-low" style="margin:0">min</span>
-    <span>Edge size — ⚠ at/over your threshold · yellow = half · minimal = negligible</span>
-  </div>
-  <div class="legend-item">
-    <span class="lean-badge lb1" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i></i><i></i><i></i></span></span>
-    <span class="lean-badge lb2" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
-    <span class="lean-badge lb3" style="margin:0">🔥<span class="lb-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
-    <span>Lean meter — sharp vig + steam say the number is about to move. More bars = move it faster</span>
-  </div>
-  <div class="legend-item"><span style="color:var(--soft);font-weight:700">↪ no play</span>&nbsp;<span>Raw numbers favor the dog, but the sharp vig already cancels it — no real edge</span></div>
-  <div class="legend-item"><span style="color:#2d7a45;font-weight:700;font-size:0.8rem">▼</span>&nbsp;<span>Line moved down (better)</span>&nbsp;&nbsp;<span style="color:#c0392b;font-weight:700;font-size:0.8rem">▲</span>&nbsp;<span>Line moved up (worse) since last refresh</span></div>
-  <div class="legend-item" style="margin-left:auto">Spread mode: favorite's line shown · Juice mode: cost to bet the grading line at each book</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -4694,12 +4736,17 @@ function toggleHelp() {
   const o = document.getElementById('help-overlay');
   if (o) o.classList.toggle('open');
 }
+function toggleKey() {
+  const open = document.getElementById('key-pop').classList.toggle('open');
+  document.getElementById('key-backdrop').classList.toggle('open', open);
+}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     ['help-overlay', 'team-overlay', 'record-info-overlay'].forEach(id => {
       const o = document.getElementById(id);
       if (o && o.classList.contains('open')) o.classList.remove('open');
     });
+    if (document.getElementById('key-pop').classList.contains('open')) toggleKey();
   }
 });
 
