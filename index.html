@@ -515,6 +515,7 @@ body.dark .api-note {
   text-transform: uppercase;
   padding: 2px 8px;
   margin-top: 5px;
+  white-space: nowrap;
 }
 
 .var-high { background: var(--accent); color: white; }
@@ -1243,8 +1244,18 @@ body.dark .covers-edge-text { color: #ffffff !important; }
   <div class="legend-item"><div class="swatch" style="background:rgba(30,80,160,0.12);border:2px solid #1a50a0;"></div><span>Best book (most points for bettor)</span></div>
   <div class="legend-item"><span style="color:var(--green);font-weight:700">★ PICK</span>&nbsp;<span>Grading line beats the sharp benchmark by ≥0.5 pt (your play) · <b>LINE</b> = no edge, just the number</span></div>
   <div class="legend-item"><div class="swatch sw-flag"></div><span>Gap vs grading line exceeds threshold</span></div>
-  <div class="legend-item"><span style="color:var(--accent);font-weight:700">⚡</span>&nbsp;<span>Juice leaning — sharp vig implies the line is about to move (grab it first)</span></div>
-  <div class="legend-item"><span style="color:var(--accent);font-weight:700">📈</span>&nbsp;<span>Steaming — sharp juice got heavier since your last refresh (line on the move)</span></div>
+  <div class="legend-item">
+    <span class="var-badge var-high" style="margin:0">⚠ edge</span>
+    <span class="var-badge var-mid" style="margin:0">edge</span>
+    <span class="var-badge var-low" style="margin:0">min</span>
+    <span>Edge size — ⚠ at/over your threshold · yellow = half · minimal = negligible</span>
+  </div>
+  <div class="legend-item">
+    <span class="lean-badge lb1" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i></i><i></i><i></i></span></span>
+    <span class="lean-badge lb2" style="margin:0">⚡<span class="lb-bars"><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+    <span class="lean-badge lb3" style="margin:0">🔥<span class="lb-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+    <span>Lean meter — sharp vig + steam say the number is about to move. More bars = move it faster</span>
+  </div>
   <div class="legend-item"><span style="color:var(--soft);font-weight:700">↪ no play</span>&nbsp;<span>Raw numbers favor the dog, but the sharp vig already cancels it — no real edge</span></div>
   <div class="legend-item"><span style="color:#2d7a45;font-weight:700;font-size:0.8rem">▼</span>&nbsp;<span>Line moved down (better)</span>&nbsp;&nbsp;<span style="color:#c0392b;font-weight:700;font-size:0.8rem">▲</span>&nbsp;<span>Line moved up (worse) since last refresh</span></div>
   <div class="legend-item" style="margin-left:auto">Spread mode: favorite's line shown · Juice mode: cost to bet the grading line at each book</div>
@@ -1344,8 +1355,8 @@ body.dark .covers-edge-text { color: #ffffff !important; }
       <h3>Reading the board</h3>
       <div class="help-legend-row"><span class="help-sw" style="background:rgba(45,122,69,0.3);border:1px solid var(--green)"></span> Green = the DK (grading) line beats the sharp benchmark (your edge)</div>
       <div class="help-legend-row"><span class="help-sw" style="background:rgba(30,80,160,0.12);border:2px solid #1a50a0"></span> Blue outline = best book to actually bet it (most points)</div>
-      <div class="help-legend-row"><span style="color:var(--accent);font-weight:700">⚡</span>&nbsp;Juice leaning — sharp vig says the number is about to move; grab it first</div>
-      <div class="help-legend-row"><span style="color:var(--accent);font-weight:700">📈</span>&nbsp;Steaming — sharp juice got heavier since your last refresh</div>
+      <div class="help-legend-row"><span class="var-badge var-high" style="margin:0">⚠ edge</span>Edge size — orange = at/over your threshold; yellow = half; gray = minimal</div>
+      <div class="help-legend-row"><span class="lean-badge lb2" style="margin:0">⚡ Strong<span class="lb-bars"><i class="on"></i><i class="on"></i><i></i><i></i></span></span>Lean meter — sharp juice says the number's about to move; more bars = grab it sooner</div>
       <div class="help-legend-row"><span style="color:var(--green);font-weight:700">▼</span>&nbsp;better&nbsp;&nbsp;<span style="color:var(--red);font-weight:700">▲</span>&nbsp;worse — line moved since the last refresh</div>
 
       <h3>Tracking your results</h3>
@@ -3171,6 +3182,11 @@ function renderTable() {
                      coversEdge >= threshold/2 ? 'var-mid' : 'var-low';
     const varLabel = coversEdge >= threshold ? `⚠ ${coversEdge.toFixed(1)} pt edge` :
                      coversEdge >= threshold/2 ? `${coversEdge.toFixed(1)} pt edge` : 'minimal';
+    const varTitle = coversEdge >= threshold
+      ? `Strong edge — the DK grading line beats the sharp benchmark by ${coversEdge.toFixed(1)} pt, at or above your threshold.`
+      : coversEdge >= threshold/2
+      ? `Edge — the DK grading line beats the sharp benchmark by ${coversEdge.toFixed(1)} pt (at least half your threshold).`
+      : 'Minimal — the grading line barely beats the sharp benchmark; not a real edge.';
 
     const dt = new Date(game.time);
     const timeStr = dt.toLocaleString('en-US', { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', hour12:true, timeZoneName:'short' });
@@ -3234,7 +3250,7 @@ function renderTable() {
               </div>
               <div class="meta-row">
                 <span class="game-time-tag" title="${timeStr}">${timeShort}</span>
-                <span class="var-badge ${varClass}">${varLabel}</span>
+                <span class="var-badge ${varClass}" title="${varTitle}">${varLabel}</span>
                 <span class="expand-arrow" style="font-size:0.6rem;color:var(--soft);letter-spacing:0.1em">▼ HISTORY</span>
               </div>
             </div>
