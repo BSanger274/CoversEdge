@@ -521,6 +521,7 @@ body.dark .api-note {
 .var-high { background: var(--accent); color: white; }
 .var-mid { background: var(--flag); color: #1a1205; } /* fixed dark text — bg is yellow in both themes, so --ink (light in dark mode) was unreadable */
 .var-low { background: rgba(10,14,20,0.08); color: var(--soft); }
+body.dark .var-low { background: rgba(255,255,255,0.08); } /* light overlay is invisible in dark; give the pill a faint visible fill */
 
 /* Covers column styling */
 .covers-col { background: rgba(180,130,50,0.06); }
